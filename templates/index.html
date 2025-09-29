@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Kelas Anggur</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        label {
+            font-weight: bold;
+            flex-basis: 50%; /* Memberi label setengah ruang */
+            margin-right: 10px;
+        }
+        input[type="number"] {
+            flex-basis: 50%; /* Memberi input setengah ruang */
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .prediction-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e0f7fa;
+            border: 1px solid #b2ebf2;
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Prediksi Kelas Anggur (Wine Class)</h2>
+        <p>Masukkan nilai untuk setiap properti anggur:</p>
+
+        <form method="POST" action="/" class="prediction-form">
+            <div class="form-group">
+                <label for="alcohol">Alcohol:</label>
+                <input type="number" step="any" id="alcohol" name="alcohol"
+                       value="{{ form_data.get('alcohol', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="malic_acid">Malic Acid:</label>
+                <input type="number" step="any" id="malic_acid" name="malic_acid"
+                       value="{{ form_data.get('malic_acid', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ash">Ash:</label>
+                <input type="number" step="any" id="ash" name="ash"
+                       value="{{ form_data.get('ash', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="alcalinity_of_ash">Alcalinity of Ash:</label>
+                <input type="number" step="any" id="alcalinity_of_ash" name="alcalinity_of_ash"
+                       value="{{ form_data.get('alcalinity_of_ash', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="magnesium">Magnesium:</label>
+                <input type="number" step="any" id="magnesium" name="magnesium"
+                       value="{{ form_data.get('magnesium', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="total_phenols">Total Phenols:</label>
+                <input type="number" step="any" id="total_phenols" name="total_phenols"
+                       value="{{ form_data.get('total_phenols', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="flavanoids">Flavanoids:</label>
+                <input type="number" step="any" id="flavanoids" name="flavanoids"
+                       value="{{ form_data.get('flavanoids', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nonflavanoid_phenols">Nonflavanoid Phenols:</label>
+                <input type="number" step="any" id="nonflavanoid_phenols" name="nonflavanoid_phenols"
+                       value="{{ form_data.get('nonflavanoid_phenols', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="proanthocyanins">Proanthocyanins:</label>
+                <input type="number" step="any" id="proanthocyanins" name="proanthocyanins"
+                       value="{{ form_data.get('proanthocyanins', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="color_intensity">Color Intensity:</label>
+                <input type="number" step="any" id="color_intensity" name="color_intensity"
+                       value="{{ form_data.get('color_intensity', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hue">Hue:</label>
+                <input type="number" step="any" id="hue" name="hue"
+                       value="{{ form_data.get('hue', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="od280/od315_of_diluted_wines">OD280/OD315:</label>
+                <input type="number" step="any" id="od280/od315_of_diluted_wines" name="od280/od315_of_diluted_wines"
+                       value="{{ form_data.get('od280/od315_of_diluted_wines', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="proline">Proline:</label>
+                <input type="number" step="any" id="proline" name="proline"
+                       value="{{ form_data.get('proline', '') }}" required>
+            </div>
+
+            <button type="submit">Prediksi</button>
+            <button type="reset" style="margin-top:10px; background:#f44336; color:white; padding:10px 15px; border:none; border-radius:4px; cursor:pointer; width:100%;">
+                Reset Form
+            </button>
+
+        </form>
+        <div style="margin-top:20px; padding:15px; background:#fff3cd; border:1px solid #ffeeba; border-radius:6px;">
+            <h4 style="margin-bottom:10px; color:#856404;">📌 Info Kelas Anggur</h4>
+            <ul style="list-style:none; padding-left:0; margin:0;">
+                <li style="margin-bottom:6px;">🍇 <strong>Cultivar 1</strong> → Jenis anggur pertama (Varietas A)</li>
+                <li style="margin-bottom:6px;">🍷 <strong>Cultivar 2</strong> → Jenis anggur kedua (Varietas B)</li>
+                <li>🥂 <strong>Cultivar 3</strong> → Jenis anggur ketiga (Varietas C)</li>
+            </ul>
+        </div>
+        {% if prediction %}
+            <div class="prediction-result">
+                <h3>
+                    Kelas Anggur Terprediksi:
+                    <span style="color: {% if prediction == 'Cultivar 1' %}red
+                                   {% elif prediction == 'Cultivar 2' %}green
+                                   {% else %}blue{% endif %};">
+                        {{ prediction }}
+                    </span>
+                </h3>
+                <p>Silakan klik reset, masukan nilai baru dan klik 'Prediksi' lagi.</p>
+            </div>
+        {% endif %}
+
+
+    </div>
+</body>
+</html>
